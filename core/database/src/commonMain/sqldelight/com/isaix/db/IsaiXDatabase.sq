@@ -1,0 +1,22 @@
+CREATE TABLE DownloadedTrack (
+    id TEXT NOT NULL PRIMARY KEY,
+    title TEXT NOT NULL,
+    artist TEXT NOT NULL,
+    album TEXT,
+    thumbnailUrl TEXT,
+    localPath TEXT NOT NULL,
+    durationMs INTEGER NOT NULL,
+    downloadedAt INTEGER NOT NULL
+);
+
+CREATE TABLE CachedMetadata (
+    id TEXT NOT NULL PRIMARY KEY,
+    jsonData TEXT NOT NULL,
+    cachedAt INTEGER NOT NULL
+);
+
+CREATE TABLE PlaybackHistory (
+    id INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    trackId TEXT NOT NULL,
+    playedAt INTEGER NOT NULL
+);
